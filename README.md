@@ -29,3 +29,16 @@ We follow **GitHub Flow** for development:
 * `main`: Represents production-ready code.
 * `feature/*`: Short-lived feature branches created from `main` for individual user stories or setup tasks (e.g., `feature/docker-setup`, `feature/user-auth`).
 * All changes are merged into `main` via Pull Requests after review.
+
+---
+
+## Quick Start – Local Development
+
+### Prerequisites
+* [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+
+### Steps to Run
+1. Clone the repository (if not already done):
+   ```bash
+   git clone [https://github.com/FadilRahman2004/DevPulse.git](https://github.com/FadilRahman2004/DevPulse.git)
+   cd DevPulse
