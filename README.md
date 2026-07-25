@@ -23,3 +23,9 @@ To empower university students to effortlessly discover, collaborate, and build 
 ## Assumptions & Constraints
 * **Assumptions:** Users have active university email accounts for authentication.
 * **Constraints:** Local deployment using Docker Compose for evaluation; target scope limited to course demonstration.
+
+## Branching Strategy & Workflow
+We follow **GitHub Flow** for development:
+* `main`: Represents production-ready code.
+* `feature/*`: Short-lived feature branches created from `main` for individual user stories or setup tasks (e.g., `feature/docker-setup`, `feature/user-auth`).
+* All changes are merged into `main` via Pull Requests after review.
