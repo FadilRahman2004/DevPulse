@@ -1,0 +1,377 @@
+/* ============================================
+   AUTH PAGE STYLES
+   ============================================ */
+
+.auth-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.auth-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 60px 40px;
+    align-items: center;
+}
+
+.auth-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Form Styles */
+.auth-form {
+    animation: fadeInUp 0.6s ease;
+}
+
+.auth-form.hidden {
+    display: none;
+}
+
+.form-header {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.form-header h2 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.login-form,
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: rgba(99, 102, 241, 0.05);
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    background-color: rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group small {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.form-group .help-text {
+    margin-top: 4px;
+}
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    user-select: none;
+}
+
+.remember input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: var(--primary-light);
+}
+
+.forgot-link:hover {
+    color: var(--primary-color);
+}
+
+.btn-block {
+    width: 100%;
+    padding: 12px 16px;
+    margin-top: 8px;
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+    color: var(--text-muted);
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+.divider span {
+    font-size: 0.9rem;
+}
+
+/* Auth Toggle */
+.auth-toggle {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.auth-toggle a {
+    color: var(--primary-light);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-toggle a:hover {
+    color: var(--primary-color);
+}
+
+/* Branch Guide */
+.branch-guide {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border-color);
+}
+
+.branch-guide h4 {
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+}
+
+.branches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.branch-item {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.05));
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 12px;
+    text-align: center;
+    cursor: help;
+    transition: var(--transition);
+}
+
+.branch-item:hover {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(236, 72, 153, 0.1));
+}
+
+.branch-item strong {
+    display: block;
+    color: var(--primary-light);
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.branch-item span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* Terms Checkbox */
+.terms {
+    display: flex;
+    gap: 12px;
+    font-size: 0.9rem;
+    margin: 8px 0;
+}
+
+.terms input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+}
+
+.terms label {
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.terms a {
+    color: var(--primary-light);
+}
+
+.terms a:hover {
+    color: var(--primary-color);
+}
+
+/* Benefits Section */
+.benefits-section {
+    animation: slideInRight 0.8s ease;
+}
+
+.benefits-section h3 {
+    font-size: 2rem;
+    margin-bottom: 32px;
+    background: linear-gradient(135deg, var(--primary-light), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.benefit-item {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.05));
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    transition: var(--transition);
+}
+
+.benefit-item:hover {
+    border-color: var(--primary-color);
+    transform: translateX(8px);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.1);
+}
+
+.benefit-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.benefit-item h4 {
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.benefit-item p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ============================================
+   RESPONSIVE AUTH
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 40px 20px;
+    }
+    
+    .benefits-section {
+        order: -1;
+    }
+    
+    .benefits-section h3 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .auth-container {
+        padding: 20px 16px;
+        gap: 24px;
+    }
+    
+    .auth-card {
+        padding: 24px;
+    }
+    
+    .form-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .benefits-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .branch-guide {
+        display: none;
+    }
+    
+    .benefits-section h3 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 12px;
+    }
+    
+    .auth-card {
+        padding: 16px;
+    }
+    
+    .form-header h2 {
+        font-size: 1.3rem;
+    }
+    
+    .form-header p {
+        font-size: 0.9rem;
+    }
+    
+    .remember-forgot {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+    
+    .benefits-item {
+        padding: 16px;
+    }
+}

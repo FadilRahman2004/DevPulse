@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPulse - Sign In / Sign Up</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/auth.css">
+</head>
+<body class="auth-body">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">DevPulse</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Auth Container -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Sign In Form -->
+            <div class="auth-form" id="signInForm">
+                <div class="form-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your DevPulse account</p>
+                </div>
+
+                <form class="login-form" onsubmit="handleSignIn(event)">
+                    <div class="form-group">
+                        <label for="regNumber">Registration Number</label>
+                        <input 
+                            type="text" 
+                            id="regNumber" 
+                            placeholder="e.g., 22BRS1342" 
+                            required
+                        >
+                        <small>Format: YYBRANCH#### (e.g., 22BCE2105)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="Enter your password" 
+                            required
+                        >
+                    </div>
+
+                    <div class="remember-forgot">
+                        <label class="remember">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block">Sign In</button>
+                </form>
+
+                <div class="divider">
+                    <span>or</span>
+                </div>
+
+                <div class="auth-toggle">
+                    <p>Don't have an account? 
+                        <a href="#" onclick="switchToSignUp(event)">Sign up</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div class="auth-form hidden" id="signUpForm">
+                <div class="form-header">
+                    <h2>Create Account</h2>
+                    <p>Join DevPulse and start collaborating</p>
+                </div>
+
+                <form class="signup-form" onsubmit="handleSignUp(event)">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            placeholder="Enter your full name" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regNum">Registration Number</label>
+                        <input 
+                            type="text" 
+                            id="regNum" 
+                            placeholder="e.g., 22BRS1342" 
+                            required
+                        >
+                        <small class="help-text">
+                            Format: YYBRANCH#### <br>
+                            Example: 22BRS1342 (Year 22, Branch BRS, Roll 1342)
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">University Email</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            placeholder="your.name@vitstudent.ac.in" 
+                            required
+                        >
+                        <small class="help-text">Must be a VIT Chennai email</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input 
+                            type="password" 
+                            id="signupPassword" 
+                            placeholder="Create a strong password" 
+                            required
+                        >
+                        <small class="help-text">
+                            Must contain: uppercase, lowercase, number, special character
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            placeholder="Confirm your password" 
+                            required
+                        >
+                    </div>
+
+                    <div class="terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">
+                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block">Create Account</button>
+                </form>
+
+                <div class="divider">
+                    <span>or</span>
+                </div>
+
+                <div class="auth-toggle">
+                    <p>Already have an account? 
+                        <a href="#" onclick="switchToSignIn(event)">Sign in</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Branch Guide -->
+            <div class="branch-guide">
+                <h4>Branch Codes Reference</h4>
+                <div class="branches-grid">
+                    <div class="branch-item">
+                        <strong>BRS</strong>
+                        <span>AI & Robotics</span>
+                    </div>
+                    <div class="branch-item">
+                        <strong>BCE</strong>
+                        <span>CS (Core)</span>
+                    </div>
+                    <div class="branch-item">
+                        <strong>BAI</strong>
+                        <span>AI & ML</span>
+                    </div>
+                    <div class="branch-item">
+                        <strong>BDS</strong>
+                        <span>Data Science</span>
+                    </div>
+                    <div class="branch-item">
+                        <strong>BIT</strong>
+                        <span>Information Tech</span>
+                    </div>
+                    <div class="branch-item">
+                        <strong>BCI</strong>
+                        <span>Info Security</span>
+                    </div>
+                    <div class="branch-item">
+                        <strong>BKT</strong>
+                        <span>Blockchain</span>
+                    </div>
+                    <div class="branch-item">
+                        <strong>BCT</strong>
+                        <span>IoT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="benefits-section">
+            <h3>Why Join DevPulse?</h3>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎯</div>
+                    <h4>Find Your Team</h4>
+                    <p>Connect with students who have complementary skills and passion for your project</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🚀</div>
+                    <h4>Build Amazing Projects</h4>
+                    <p>Collaborate on course projects, hackathons, and innovative ideas</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">📈</div>
+                    <h4>Grow Your Portfolio</h4>
+                    <p>Build a strong portfolio with real team projects for job applications</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🤝</div>
+                    <h4>Network & Learn</h4>
+                    <p>Meet talented peers and learn from their expertise and experiences</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

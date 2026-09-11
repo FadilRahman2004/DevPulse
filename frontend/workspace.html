@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPulse - My Workspace</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/workspace.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">DevPulse</span>
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="explore.html" class="nav-link">Explorer</a>
+                <a href="workspace.html" class="nav-link active">My Workspace</a>
+                <a href="#" class="nav-link btn-create" onclick="openCreateProjectModal(event)">+ Create Project</a>
+            </nav>
+            <div class="profile-section">
+                <button class="profile-icon" onclick="goToProfile()">👤</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="workspace-container">
+        <div class="workspace-content">
+            <h1>My Workspace</h1>
+            <p class="subtitle">Manage all your projects and applications</p>
+
+            <!-- Tabs -->
+            <div class="workspace-tabs">
+                <button class="tab-btn active" onclick="switchTab('projects')">My Projects</button>
+                <button class="tab-btn" onclick="switchTab('applications')">My Applications</button>
+            </div>
+
+            <!-- My Projects Tab -->
+            <div id="projectsTab" class="tab-content active">
+                <h2>Your Projects</h2>
+                
+                <div class="project-status-filter">
+                    <button class="status-filter active" onclick="filterByStatus('all')">All</button>
+                    <button class="status-filter" onclick="filterByStatus('recruiting')">Recruiting</button>
+                    <button class="status-filter" onclick="filterByStatus('ongoing')">Ongoing</button>
+                    <button class="status-filter" onclick="filterByStatus('completed')">Completed</button>
+                </div>
+
+                <div class="projects-list">
+                    <!-- Sample Project -->
+                    <div class="workspace-project-card" data-status="recruiting">
+                        <div class="project-card-header">
+                            <h3>AI Study Assistant</h3>
+                            <span class="status-badge recruiting">Recruiting</span>
+                        </div>
+                        <p class="project-description">Building an intelligent study companion using NLP and ML.</p>
+                        <div class="project-stats">
+                            <span>👥 3/5 Members</span>
+                            <span>⏰ Oct 15, 2024</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="action-btn">View Applications</button>
+                            <button class="action-btn" onclick="changeProjectStatus('ongoing')">Mark as Ongoing</button>
+                        </div>
+                    </div>
+
+                    <div class="workspace-project-card" data-status="ongoing">
+                        <div class="project-card-header">
+                            <h3>Campus Social Network</h3>
+                            <span class="status-badge ongoing">Ongoing</span>
+                        </div>
+                        <p class="project-description">Social platform connecting VIT students for collaboration.</p>
+                        <div class="project-stats">
+                            <span>👥 4/6 Members</span>
+                            <span>⏰ Nov 30, 2024</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="action-btn">View Team</button>
+                            <button class="action-btn" onclick="changeProjectStatus('completed')">Mark as Completed</button>
+                        </div>
+                    </div>
+
+                    <div class="workspace-project-card" data-status="completed">
+                        <div class="project-card-header">
+                            <h3>Portfolio Website</h3>
+                            <span class="status-badge completed">Completed</span>
+                        </div>
+                        <p class="project-description">Personal portfolio website showcasing projects and skills.</p>
+                        <div class="project-stats">
+                            <span>👥 2/2 Members</span>
+                            <span>✅ Completed Sep 20, 2024</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="action-btn">View Details</button>
+                            <button class="action-btn">Archive Project</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Applications Tab -->
+            <div id="applicationsTab" class="tab-content">
+                <h2>Your Applications</h2>
+                
+                <div class="applications-list">
+                    <!-- Sample Application -->
+                    <div class="application-card">
+                        <div class="app-header">
+                            <h3>IoT Weather Station</h3>
+                            <span class="app-status pending">Pending</span>
+                        </div>
+                        <p class="app-submitted">Submitted 2 days ago</p>
+                        <div class="app-details">
+                            <p><strong>Project Leader:</strong> Rajesh Singh</p>
+                            <p><strong>Your Message:</strong> I have experience with Arduino and AWS. Very interested in this IoT project!</p>
+                        </div>
+                        <div class="app-actions">
+                            <button class="action-btn">View Project</button>
+                            <button class="action-btn danger">Withdraw Application</button>
+                        </div>
+                    </div>
+
+                    <div class="application-card">
+                        <div class="app-header">
+                            <h3>Blockchain Supply Chain</h3>
+                            <span class="app-status approved">Approved</span>
+                        </div>
+                        <p class="app-submitted">Approved 1 week ago</p>
+                        <div class="app-details">
+                            <p><strong>Project Leader:</strong> Aditya Patel</p>
+                            <p><strong>Status:</strong> You've been accepted! Join the team workspace to start collaborating.</p>
+                        </div>
+                        <div class="app-actions">
+                            <button class="action-btn">Join Team Workspace</button>
+                            <button class="action-btn">View Project</button>
+                        </div>
+                    </div>
+
+                    <div class="application-card">
+                        <div class="app-header">
+                            <h3>Mobile Finance App</h3>
+                            <span class="app-status rejected">Rejected</span>
+                        </div>
+                        <p class="app-submitted">Rejected 5 days ago</p>
+                        <div class="app-details">
+                            <p><strong>Project Leader:</strong> Meera Nair</p>
+                            <p><strong>Feedback:</strong> Thanks for applying! We went with candidates who had more Flutter experience. Good luck with other projects!</p>
+                        </div>
+                        <div class="app-actions">
+                            <button class="action-btn">View Other Projects</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Project Modal (shared from home) -->
+    <div id="createProjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Project</h2>
+                <button class="modal-close" onclick="closeCreateProjectModal()">&times;</button>
+            </div>
+            <form class="project-form" onsubmit="handleProjectFormSubmit(event)">
+                <div class="form-group">
+                    <label for="projectName">Project Name</label>
+                    <input type="text" id="projectName" placeholder="Enter project name" required>
+                </div>
+                <div class="form-group">
+                    <label for="projectType">Project Type</label>
+                    <select id="projectType" required>
+                        <option value="">Select type</option>
+                        <option value="academic">Academic</option>
+                        <option value="competitive">Competitive</option>
+                        <option value="research">Research</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeCreateProjectModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/workspace.js"></script>
+</body>
+</html>

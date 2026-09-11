@@ -1,19 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>DevPulse — Student Teammate Matchmaker</title>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #0d1117; color: #c9d1d9; text-align: center; padding-top: 50px; }
-    h1 { color: #58a6ff; }
-    .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; display: inline-block; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPulse - Find Your Dream Team</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/home.css">
 </head>
 <body>
-  <h1>🚀 DevPulse Workspace</h1>
-  <div class="card">
-    <p>Student Project Teammate Matchmaker</p>
-    <p>Status: <strong>Docker Local Container Active</strong></p>
-  </div>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">DevPulse</span>
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="explore.html" class="nav-link">Explorer</a>
+                <a href="workspace.html" class="nav-link">My Workspace</a>
+                <a href="#" class="nav-link btn-create" onclick="openCreateProjectModal(event)">+ Create Project</a>
+            </nav>
+            <div class="profile-section">
+                <button class="profile-icon" onclick="goToProfile()">👤</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Find Your Next Dream Team at VIT Chennai</h1>
+                <p class="hero-subtitle">Connect with developers, designers, and researchers for course projects, hackathons, and capstones.</p>
+                <div class="hero-cta">
+                    <a href="explore.html" class="cta-button primary">Explore Projects</a>
+                    <button class="cta-button secondary" onclick="openCreateProjectModal(event)">Create Project</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="card-dot" style="left: 10%; top: 15%;"></div>
+                    <div class="card-dot" style="left: 85%; top: 25%;"></div>
+                    <div class="card-dot" style="left: 15%; top: 80%;"></div>
+                    <div class="card-icon">👥</div>
+                    <p>Team up. Build. Succeed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Platform Stats -->
+    <section class="stats">
+        <div class="stats-container">
+            <h2 class="section-title">Live Platform Stats</h2>
+            <p class="section-subtitle">Join thousands of students building amazing projects together</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">45+</div>
+                    <div class="stat-label">Active Projects</div>
+                    <div class="stat-description">Looking for members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">120+</div>
+                    <div class="stat-label">Students Available</div>
+                    <div class="stat-description">Ready to join</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Teams Formed</div>
+                    <div class="stat-description">This week</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgent Openings Carousel -->
+    <section class="urgent-openings">
+        <div class="urgent-container">
+            <h2 class="section-title">Urgent Openings</h2>
+            <p class="section-subtitle">Projects that need team members now!</p>
+            <div class="carousel">
+                <button class="carousel-btn prev" onclick="scrollCarousel(-1)">❮</button>
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Sample cards - these would be populated from backend -->
+                    <div class="opening-card urgent">
+                        <div class="card-tag">URGENT</div>
+                        <h3 class="opening-title">AI-Powered Study Assistant</h3>
+                        <p class="opening-role">Backend Developer needed urgently!</p>
+                        <p class="opening-tech">Python • FastAPI • MongoDB</p>
+                        <div class="opening-deadline">
+                            <span class="deadline-icon">⏰</span>
+                            <span class="deadline-text">Hackathon starts in 2 days</span>
+                        </div>
+                        <button class="opening-btn">View Details</button>
+                    </div>
+
+                    <div class="opening-card urgent">
+                        <div class="card-tag">CRITICAL</div>
+                        <h3 class="opening-title">Mobile App for Community</h3>
+                        <p class="opening-role">Flutter Developer needed!</p>
+                        <p class="opening-tech">Flutter • Firebase • REST API</p>
+                        <div class="opening-deadline">
+                            <span class="deadline-icon">⏰</span>
+                            <span class="deadline-text">Submission in 3 days</span>
+                        </div>
+                        <button class="opening-btn">View Details</button>
+                    </div>
+
+                    <div class="opening-card urgent">
+                        <div class="card-tag">URGENT</div>
+                        <h3 class="opening-title">Web Dashboard MVP</h3>
+                        <p class="opening-role">React Frontend Developer!</p>
+                        <p class="opening-tech">React • Tailwind • TypeScript</p>
+                        <div class="opening-deadline">
+                            <span class="deadline-icon">⏰</span>
+                            <span class="deadline-text">Code review in 1 day</span>
+                        </div>
+                        <button class="opening-btn">View Details</button>
+                    </div>
+
+                    <div class="opening-card urgent">
+                        <div class="card-tag">CRITICAL</div>
+                        <h3 class="opening-title">ML Model Integration</h3>
+                        <p class="opening-role">Machine Learning Engineer!</p>
+                        <p class="opening-tech">Python • TensorFlow • Scikit-Learn</p>
+                        <div class="opening-deadline">
+                            <span class="deadline-icon">⏰</span>
+                            <span class="deadline-text">Presentation in 2 days</span>
+                        </div>
+                        <button class="opening-btn">View Details</button>
+                    </div>
+                </div>
+                <button class="carousel-btn next" onclick="scrollCarousel(1)">❯</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Skills / Spotlight Profiles -->
+    <section class="spotlight">
+        <div class="spotlight-container">
+            <h2 class="section-title">Spotlight Profiles</h2>
+            <p class="section-subtitle">Highly skilled students looking for their next project</p>
+            <div class="profiles-grid">
+                <!-- Sample profiles - would be populated from backend -->
+                <div class="profile-card">
+                    <div class="profile-avatar">💻</div>
+                    <h3 class="profile-name">Arjun Sharma</h3>
+                    <p class="profile-branch">BCE - 3rd Year</p>
+                    <div class="profile-skills">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">MongoDB</span>
+                    </div>
+                    <button class="profile-btn">View Profile</button>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-avatar">🎨</div>
+                    <h3 class="profile-name">Priya Verma</h3>
+                    <p class="profile-branch">BRS - 2nd Year</p>
+                    <div class="profile-skills">
+                        <span class="skill-tag">UI/UX</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Prototyping</span>
+                    </div>
+                    <button class="profile-btn">View Profile</button>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-avatar">📊</div>
+                    <h3 class="profile-name">Rajesh Kumar</h3>
+                    <p class="profile-branch">BDS - 3rd Year</p>
+                    <div class="profile-skills">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">ML/AI</span>
+                        <span class="skill-tag">Data Science</span>
+                    </div>
+                    <button class="profile-btn">View Profile</button>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-avatar">🚀</div>
+                    <h3 class="profile-name">Meera Nair</h3>
+                    <p class="profile-branch">BCE - 2nd Year</p>
+                    <div class="profile-skills">
+                        <span class="skill-tag">DevOps</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">AWS</span>
+                    </div>
+                    <button class="profile-btn">View Profile</button>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-avatar">🔐</div>
+                    <h3 class="profile-name">Aditya Singh</h3>
+                    <p class="profile-branch">BCI - 3rd Year</p>
+                    <div class="profile-skills">
+                        <span class="skill-tag">Security</span>
+                        <span class="skill-tag">Cybersecurity</span>
+                        <span class="skill-tag">Ethical Hacking</span>
+                    </div>
+                    <button class="profile-btn">View Profile</button>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-avatar">⚙️</div>
+                    <h3 class="profile-name">Ravi Patel</h3>
+                    <p class="profile-branch">BIT - 2nd Year</p>
+                    <div class="profile-skills">
+                        <span class="skill-tag">Backend</span>
+                        <span class="skill-tag">REST API</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                    </div>
+                    <button class="profile-btn">View Profile</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Find Your Team?</h2>
+            <p>Join DevPulse today and start collaborating with talented students from VIT Chennai.</p>
+            <div class="cta-buttons">
+                <a href="explore.html" class="cta-button primary large">Browse Projects</a>
+                <a href="login.html" class="cta-button secondary large">Sign Up Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>DevPulse</h4>
+                <p>Connecting talented students to build amazing projects together.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="explore.html">Explore</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h4>Community</h4>
+                <a href="#">Discord</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 DevPulse. Built by VIT students, for VIT students.</p>
+        </div>
+    </footer>
+
+    <!-- Create Project Modal -->
+    <div id="createProjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Project</h2>
+                <button class="modal-close" onclick="closeCreateProjectModal()">&times;</button>
+            </div>
+            <form class="project-form">
+                <div class="form-group">
+                    <label for="projectName">Project Name</label>
+                    <input type="text" id="projectName" placeholder="Enter project name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectType">Project Type</label>
+                        <select id="projectType" required>
+                            <option value="">Select type</option>
+                            <option value="academic">Academic</option>
+                            <option value="competitive">Competitive</option>
+                            <option value="research">Research</option>
+                            <option value="campus">Campus Life</option>
+                            <option value="innovation">Innovation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="maxMembers">Max Team Members</label>
+                        <input type="number" id="maxMembers" placeholder="5" min="1" max="20" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectDescription">Description</label>
+                    <textarea id="projectDescription" placeholder="Tell us about your project..." rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="requiredSkills">Required Skills (comma-separated)</label>
+                    <input type="text" id="requiredSkills" placeholder="e.g., React, Node.js, MongoDB">
+                </div>
+
+                <div class="form-group">
+                    <label for="deadline">Deadline</label>
+                    <input type="date" id="deadline">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeCreateProjectModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
 </body>
 </html>

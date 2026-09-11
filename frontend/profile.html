@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPulse - My Profile</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/profile.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">DevPulse</span>
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="explore.html" class="nav-link">Explorer</a>
+                <a href="workspace.html" class="nav-link">My Workspace</a>
+                <a href="#" class="nav-link btn-create" onclick="openCreateProjectModal(event)">+ Create Project</a>
+            </nav>
+            <div class="profile-section">
+                <button class="profile-icon" onclick="goToProfile()">👤</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-container">
+        <div class="profile-content">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar-large">💻</div>
+                <div class="profile-info">
+                    <h1 id="profileName">Arjun Sharma</h1>
+                    <p class="profile-branch" id="profileBranch">BCE - 3rd Year</p>
+                    <p class="profile-email" id="profileEmail">arjun.sharma@vitstudent.ac.in</p>
+                    <div class="profile-status">
+                        <span class="status-indicator available"></span>
+                        <span>Available for Projects</span>
+                    </div>
+                </div>
+                <button class="edit-profile-btn" onclick="editProfile()">Edit Profile</button>
+            </div>
+
+            <!-- Profile Tabs -->
+            <div class="profile-tabs">
+                <button class="tab-btn active" onclick="switchProfileTab('about')">About</button>
+                <button class="tab-btn" onclick="switchProfileTab('skills')">Skills</button>
+                <button class="tab-btn" onclick="switchProfileTab('portfolio')">Portfolio</button>
+            </div>
+
+            <!-- About Tab -->
+            <div id="aboutTab" class="profile-tab active">
+                <div class="profile-section">
+                    <h3>Bio</h3>
+                    <p>Full-stack developer passionate about building scalable applications. Experienced in React, Node.js, and cloud technologies. Looking to collaborate on innovative projects.</p>
+                </div>
+
+                <div class="profile-section">
+                    <h3>Experience</h3>
+                    <div class="experience-item">
+                        <h4>Internship at Tech Startup</h4>
+                        <p class="subtitle">Jun - Aug 2024</p>
+                        <p>Developed React components and REST APIs for e-commerce platform. Improved page load time by 40%.</p>
+                    </div>
+                    <div class="experience-item">
+                        <h4>Lead Developer - Campus App Project</h4>
+                        <p class="subtitle">Jan - May 2024</p>
+                        <p>Led a team of 3 developers to build an event management application. Managed timeline and deliverables.</p>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>Contact Information</h3>
+                    <div class="contact-info">
+                        <p><strong>Email:</strong> arjun.sharma@vitstudent.ac.in</p>
+                        <p><strong>Phone:</strong> +91 9876543210</p>
+                        <p><strong>Registration:</strong> 22BCE2105</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Tab -->
+            <div id="skillsTab" class="profile-tab">
+                <div class="profile-section">
+                    <h3>Technical Skills</h3>
+                    <div class="skills-container">
+                        <div class="skill-item">
+                            <span class="skill-name">React</span>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Node.js</span>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">MongoDB</span>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">TypeScript</span>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">AWS</span>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>Interest Tags</h3>
+                    <div class="tags-container">
+                        <span class="tag">Full-Stack Development</span>
+                        <span class="tag">Web Applications</span>
+                        <span class="tag">Cloud Computing</span>
+                        <span class="tag">Open Source</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Tab -->
+            <div id="portfolioTab" class="profile-tab">
+                <div class="profile-section">
+                    <h3>Links</h3>
+                    <div class="links-container">
+                        <a href="#" class="link-item">
+                            <span>🔗 GitHub Profile</span>
+                            <span class="link-url">github.com/arjunsharma</span>
+                        </a>
+                        <a href="#" class="link-item">
+                            <span>🌐 Portfolio Website</span>
+                            <span class="link-url">arjunsharma.dev</span>
+                        </a>
+                        <a href="#" class="link-item">
+                            <span>💼 LinkedIn</span>
+                            <span class="link-url">linkedin.com/in/arjunsharma</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>Projects</h3>
+                    <div class="portfolio-projects">
+                        <div class="portfolio-card">
+                            <h4>E-Commerce Platform</h4>
+                            <p>Full-stack MERN application with payment integration and admin dashboard.</p>
+                            <div class="portfolio-tech">
+                                <span>React</span>
+                                <span>Node.js</span>
+                                <span>MongoDB</span>
+                                <span>Stripe</span>
+                            </div>
+                            <a href="#" class="link-btn">View Project →</a>
+                        </div>
+
+                        <div class="portfolio-card">
+                            <h4>Real-Time Chat Application</h4>
+                            <p>Chat application with socket.io integration and user authentication.</p>
+                            <div class="portfolio-tech">
+                                <span>React</span>
+                                <span>Socket.io</span>
+                                <span>Firebase</span>
+                            </div>
+                            <a href="#" class="link-btn">View Project →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="profile-sidebar">
+            <div class="sidebar-card">
+                <h3>Quick Stats</h3>
+                <div class="stat-item">
+                    <span class="stat-label">Projects Completed</span>
+                    <span class="stat-value">5</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Current Projects</span>
+                    <span class="stat-value">2</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Member Since</span>
+                    <span class="stat-value">Jun 2024</span>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Availability</h3>
+                <button class="availability-btn">Available</button>
+                <p class="availability-text">Looking for new projects</p>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Actions</h3>
+                <button class="action-link" onclick="editProfile()">Edit Profile</button>
+                <button class="action-link" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button class="modal-close" onclick="closeEditProfile()">&times;</button>
+            </div>
+
+            <form class="edit-profile-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea placeholder="Tell us about yourself" rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>GitHub Profile</label>
+                    <input type="url" placeholder="https://github.com/yourprofile">
+                </div>
+
+                <div class="form-group">
+                    <label>Portfolio Website</label>
+                    <input type="url" placeholder="https://yourportfolio.com">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEditProfile()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

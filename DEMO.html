@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPulse Demo - Launch Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(30, 27, 75, 0.8);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 12px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .section p {
+            line-height: 1.8;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 3px solid #6366f1;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+            color: #6ee7b7;
+        }
+
+        .credentials {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .credentials h3 {
+            color: #fbbf24;
+            margin-bottom: 12px;
+        }
+
+        .credential-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .credential-item:last-child {
+            border-bottom: none;
+        }
+
+        .credential-label {
+            color: #cbd5e1;
+        }
+
+        .credential-value {
+            font-family: 'Courier New', monospace;
+            color: #34d399;
+            font-weight: bold;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(99, 102, 241, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(99, 102, 241, 0.3);
+            border-color: #60a5fa;
+        }
+
+        .steps {
+            list-style: none;
+        }
+
+        .steps li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(15, 23, 42, 0.5);
+            border-left: 3px solid #ec4899;
+            border-radius: 6px;
+        }
+
+        .steps li strong {
+            color: #ec4899;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: rgba(99, 102, 241, 0.05);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .feature-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card h3 {
+            color: #60a5fa;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .status-box {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid #22c55e;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .status-box strong {
+            color: #22c55e;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .section h2 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ DevPulse</h1>
+        <p class="subtitle">Student Project Teammate Matchmaker - Full Working Demo</p>
+
+        <div class="status-box">
+            <strong>✅ Status: Backend is running on http://localhost:5000</strong>
+        </div>
+
+        <!-- Demo Credentials -->
+        <div class="section">
+            <h2>🔐 Demo Account Credentials</h2>
+            <div class="credentials">
+                <h3>Ready to Use Demo Account:</h3>
+                <div class="credential-item">
+                    <span class="credential-label">Registration Number:</span>
+                    <span class="credential-value">22BRS1342</span>
+                </div>
+                <div class="credential-item">
+                    <span class="credential-label">Password:</span>
+                    <span class="credential-value">Password@12345</span>
+                </div>
+            </div>
+            <p>✨ All demo data is pre-loaded. Start using the app right away!</p>
+        </div>
+
+        <!-- What You Can Do -->
+        <div class="section">
+            <h2>🎯 What You Can Do</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">🔑</div>
+                    <h3>Login/Signup</h3>
+                    <p>Secure authentication with JWT tokens</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔍</div>
+                    <h3>Explore Projects</h3>
+                    <p>Search and filter 6+ sample projects</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📝</div>
+                    <h3>Create Projects</h3>
+                    <p>Start new projects and recruit members</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📋</div>
+                    <h3>Apply to Projects</h3>
+                    <p>Send applications with custom messages</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">👤</div>
+                    <h3>Manage Profile</h3>
+                    <p>View and edit your profile and skills</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💼</div>
+                    <h3>Workspace</h3>
+                    <p>Track your projects and applications</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Start Guide -->
+        <div class="section">
+            <h2>🚀 Quick Start Guide</h2>
+            <ol class="steps">
+                <li><strong>Step 1:</strong> Click the "Open Frontend" button below to launch the app</li>
+                <li><strong>Step 2:</strong> Login with the demo credentials provided above</li>
+                <li><strong>Step 3:</strong> Explore the 6 sample projects on the Explorer page</li>
+                <li><strong>Step 4:</strong> Apply to any project with a custom message</li>
+                <li><strong>Step 5:</strong> Visit your Workspace to see your projects and applications</li>
+                <li><strong>Step 6:</strong> Go to your Profile to view and edit your information</li>
+                <li><strong>Step 7:</strong> Create a new project from the "Create Project" button</li>
+            </ol>
+        </div>
+
+        <!-- System Info -->
+        <div class="section">
+            <h2>📊 System Information</h2>
+            <div class="code-block">
+Backend API: http://localhost:5000/api
+Frontend: Open in browser
+Database: In-memory (auto-populated with demo data)
+Technology: Node.js + Express + Vanilla JavaScript
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="openFrontend()">🌐 Open Frontend</button>
+            <button class="btn btn-secondary" onclick="testAPI()">🧪 Test API Connection</button>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="section" style="border-top: 1px solid rgba(99, 102, 241, 0.2); padding-top: 20px; margin-top: 30px;">
+            <p style="font-size: 0.9rem; color: #64748b;">
+                <strong>💡 Pro Tips:</strong><br>
+                • The backend runs on port 5000 in the background<br>
+                • All data is stored in memory during this session<br>
+                • Try creating new accounts with custom registration numbers (format: YYBRANCH####)<br>
+                • Refresh the page anytime to reload the app<br>
+                • All features are fully functional - no placeholders!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function openFrontend() {
+            window.open('file:///c:/Users/Lenovo/Documents/Software%20project/DevPulse/frontend/index.html', '_blank');
+        }
+
+        async function testAPI() {
+            try {
+                const response = await fetch('http://localhost:5000/api/health');
+                const data = await response.json();
+                alert('✅ API Connection Successful!\n\nStatus: ' + data.status + '\nMessage: ' + data.message);
+            } catch (error) {
+                alert('❌ API Connection Failed\n\nError: ' + error.message + '\n\nMake sure the backend is still running');
+            }
+        }
+    </script>
+</body>
+</html>

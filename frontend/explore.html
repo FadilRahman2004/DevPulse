@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPulse - Explore Projects</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/explore.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">DevPulse</span>
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="explore.html" class="nav-link active">Explorer</a>
+                <a href="workspace.html" class="nav-link">My Workspace</a>
+                <a href="#" class="nav-link btn-create" onclick="openCreateProjectModal(event)">+ Create Project</a>
+            </nav>
+            <div class="profile-section">
+                <button class="profile-icon" onclick="goToProfile()">👤</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search & Filter Section -->
+    <section class="explore-header">
+        <div class="explore-container">
+            <h1>Explore Projects</h1>
+            <p>Find the perfect team for your project</p>
+            
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search projects by name, skills, or keywords..." 
+                        onkeyup="filterProjects()"
+                    >
+                </div>
+                <button class="filter-btn" onclick="toggleFilterPanel()">
+                    <span>⚙️ Filter</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Panel (Sidebar) -->
+    <div class="filter-panel" id="filterPanel">
+        <div class="filter-header">
+            <h3>Filters</h3>
+            <button class="filter-close" onclick="toggleFilterPanel()">✕</button>
+        </div>
+
+        <div class="filter-group">
+            <label class="filter-title">Project Type</label>
+            <div class="filter-options">
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="academic" onchange="filterProjects()"> Academic
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="competitive" onchange="filterProjects()"> Competitive
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="research" onchange="filterProjects()"> Research
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="campus" onchange="filterProjects()"> Campus Life
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="innovation" onchange="filterProjects()"> Innovation
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label class="filter-title">Team Size</label>
+            <div class="filter-options">
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="2-3" onchange="filterProjects()"> 2-3 Members
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="4-5" onchange="filterProjects()"> 4-5 Members
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="6-8" onchange="filterProjects()"> 6-8 Members
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="9+" onchange="filterProjects()"> 9+ Members
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label class="filter-title">Skills</label>
+            <div class="filter-options">
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="react" onchange="filterProjects()"> React
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="nodejs" onchange="filterProjects()"> Node.js
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="python" onchange="filterProjects()"> Python
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="uiux" onchange="filterProjects()"> UI/UX
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="flutter" onchange="filterProjects()"> Flutter
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="ml" onchange="filterProjects()"> Machine Learning
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label class="filter-title">Deadline</label>
+            <div class="filter-options">
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="urgent" onchange="filterProjects()"> This Week
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="soon" onchange="filterProjects()"> This Month
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="flexible" onchange="filterProjects()"> Flexible
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-actions">
+            <button class="btn-secondary" onclick="resetFilters()">Reset</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="explore-main">
+        <div class="explore-container">
+            <!-- Results Info -->
+            <div class="results-info">
+                <p id="resultsCount">Showing 12 projects</p>
+                <div class="sort-options">
+                    <select id="sortSelect" onchange="sortProjects()">
+                        <option value="newest">Newest First</option>
+                        <option value="deadline">Deadline Soon</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="members">Most Members Needed</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Sample Project Cards -->
+                <div class="project-card" onclick="viewProjectDetails(this)">
+                    <div class="card-header">
+                        <div class="card-tags">
+                            <span class="tag">Academic</span>
+                            <span class="tag urgent">Urgent</span>
+                        </div>
+                    </div>
+                    <h3 class="project-title">AI-Powered Study Assistant</h3>
+                    <p class="project-description">Building an intelligent study companion using NLP and machine learning to help students prepare for exams.</p>
+                    
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">👥 Members:</span>
+                            <span>2/5 Joined</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">⏰ Deadline:</span>
+                            <span>15 Oct, 2024</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-required">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">NLP</span>
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">MongoDB</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="posted-by">Posted by: Arjun Kumar</div>
+                        <button class="view-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="viewProjectDetails(this)">
+                    <div class="card-header">
+                        <div class="card-tags">
+                            <span class="tag">Competitive</span>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Campus Social Network</h3>
+                    <p class="project-description">A social platform connecting VIT students for events, study groups, and collaboration opportunities.</p>
+                    
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">👥 Members:</span>
+                            <span>3/6 Joined</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">⏰ Deadline:</span>
+                            <span>30 Nov, 2024</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-required">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">Socket.io</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="posted-by">Posted by: Priya Sharma</div>
+                        <button class="view-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="viewProjectDetails(this)">
+                    <div class="card-header">
+                        <div class="card-tags">
+                            <span class="tag">Innovation</span>
+                        </div>
+                    </div>
+                    <h3 class="project-title">IoT Weather Station</h3>
+                    <p class="project-description">Smart weather monitoring system using IoT devices and cloud services to collect and analyze real-time data.</p>
+                    
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">👥 Members:</span>
+                            <span>1/4 Joined</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">⏰ Deadline:</span>
+                            <span>25 Dec, 2024</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-required">
+                        <span class="skill-tag">IoT</span>
+                        <span class="skill-tag">Arduino</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Python</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="posted-by">Posted by: Rajesh Singh</div>
+                        <button class="view-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="viewProjectDetails(this)">
+                    <div class="card-header">
+                        <div class="card-tags">
+                            <span class="tag">Academic</span>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Mobile Finance App</h3>
+                    <p class="project-description">Cross-platform mobile application for personal finance management with real-time analytics and budget tracking.</p>
+                    
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">👥 Members:</span>
+                            <span>2/5 Joined</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">⏰ Deadline:</span>
+                            <span>20 Oct, 2024</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-required">
+                        <span class="skill-tag">Flutter</span>
+                        <span class="skill-tag">Firebase</span>
+                        <span class="skill-tag">Dart</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="posted-by">Posted by: Meera Nair</div>
+                        <button class="view-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="viewProjectDetails(this)">
+                    <div class="card-header">
+                        <div class="card-tags">
+                            <span class="tag">Research</span>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Computer Vision for Healthcare</h3>
+                    <p class="project-description">Research project using deep learning and computer vision to diagnose diseases from medical images.</p>
+                    
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">👥 Members:</span>
+                            <span>1/5 Joined</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">⏰ Deadline:</span>
+                            <span>Flexible</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-required">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">OpenCV</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="posted-by">Posted by: Dr. Vikram</div>
+                        <button class="view-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="viewProjectDetails(this)">
+                    <div class="card-header">
+                        <div class="card-tags">
+                            <span class="tag">Competitive</span>
+                            <span class="tag urgent">Urgent</span>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Blockchain-Based Supply Chain</h3>
+                    <p class="project-description">Transparent supply chain management system using blockchain technology for product tracking and verification.</p>
+                    
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">👥 Members:</span>
+                            <span>2/4 Joined</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">⏰ Deadline:</span>
+                            <span>5 Oct, 2024</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-required">
+                        <span class="skill-tag">Solidity</span>
+                        <span class="skill-tag">Ethereum</span>
+                        <span class="skill-tag">Web3.js</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="posted-by">Posted by: Aditya Patel</div>
+                        <button class="view-btn">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results -->
+            <div class="no-results" style="display: none;">
+                <div class="no-results-icon">🔍</div>
+                <h3>No projects found</h3>
+                <p>Try adjusting your search or filters to find more projects</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Project Details Modal -->
+    <div id="projectDetailsModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h2 id="modalProjectTitle">Project Title</h2>
+                <button class="modal-close" onclick="closeProjectDetails()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="project-details">
+                    <div class="detail-section">
+                        <h4>About This Project</h4>
+                        <p id="modalProjectDescription">Project description goes here</p>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-col">
+                            <h4>Project Type</h4>
+                            <p id="modalProjectType">Academic</p>
+                        </div>
+                        <div class="detail-col">
+                            <h4>Deadline</h4>
+                            <p id="modalProjectDeadline">15 Oct, 2024</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-col">
+                            <h4>Team Members</h4>
+                            <p id="modalProjectMembers">2/5</p>
+                        </div>
+                        <div class="detail-col">
+                            <h4>Posted By</h4>
+                            <p id="modalPostedBy">Arjun Kumar</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Required Skills</h4>
+                        <div id="modalSkills" class="skills-required"></div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Current Team</h4>
+                        <div id="modalTeamMembers" class="team-members-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeProjectDetails()">Close</button>
+                <button class="btn-primary" onclick="applyToProject()">Apply to Project</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Apply to Project</h2>
+                <button class="modal-close" onclick="closeApplicationModal()">&times;</button>
+            </div>
+
+            <form class="application-form" onsubmit="submitApplication(event)">
+                <div class="form-group">
+                    <label>Tell the team about yourself and your skills</label>
+                    <textarea 
+                        id="applicationMessage" 
+                        placeholder="Why are you interested in this project? What skills do you bring?" 
+                        rows="5"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Availability</label>
+                    <select id="availability" required>
+                        <option value="">Select your availability</option>
+                        <option value="fulltime">Full-time (10+ hours/week)</option>
+                        <option value="parttime">Part-time (5-10 hours/week)</option>
+                        <option value="flexible">Flexible (1-5 hours/week)</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeApplicationModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/explore.js"></script>
+</body>
+</html>
